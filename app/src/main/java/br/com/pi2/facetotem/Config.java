@@ -22,7 +22,10 @@ public final class Config {
      * API publicada no Render. Para usar a API rodando no PC, troque pela configuração escondida:
      * http://10.0.2.2:8000/ no emulador ou http://IP-do-PC:8000/ num tablet real.
      */
-    public static final String URL_PADRAO = "https://faceapi-pd4q.onrender.com/";
+    public static final String URL_PADRAO = "https://face-api-cf20.onrender.com/";
+
+    /** API Java de gestão publicada no Render (liberação manual da catraca). */
+    public static final String URL_GESTAO_PADRAO = "https://apicontroledeacessopi2.onrender.com/";
 
     private Config() {
     }
@@ -52,9 +55,9 @@ public final class Config {
 
     // ---- Liberação manual pelo painel web (API Java de gestão) ----
 
-    /** URL da API Java de gestão; vazio = liberação manual desligada neste totem. */
+    /** URL da API Java de gestão (padrão: Render); salvar vazio desliga a liberação manual neste totem. */
     public static String getUrlGestao(Context c) {
-        return prefs(c).getString(KEY_URL_GESTAO, "");
+        return prefs(c).getString(KEY_URL_GESTAO, URL_GESTAO_PADRAO);
     }
 
     /** Salva a URL da API de gestão (vazio desliga). Mesma normalização da URL da face_api. */
