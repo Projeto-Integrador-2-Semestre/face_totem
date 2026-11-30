@@ -32,7 +32,7 @@ app/src/main/java/br/com/pi2/facetotem/
 
 ## API usada pelo app
 
-A URL padrão é a API publicada no Render: `https://faceapi-pd4q.onrender.com/`. Ela fica em
+A URL padrão é a API publicada no Render: `https://face-api-cf20.onrender.com/`. Ela fica em
 `Config.URL_PADRAO` e pode ser trocada sem recompilar na configuração escondida (toque longo no
 título "fazer reconhecimento"). Apagar o campo e salvar volta para a URL padrão; faça isso num
 aparelho que ainda tenha uma URL antiga salva.
@@ -76,7 +76,7 @@ leva perto de 1 min e estoura os timeouts do app (`ApiClient`): espere a API aco
 O botão **Liberar Catraca** do painel web (front-end) pede a liberação de uma catraca na API Java de gestão
 (`ApiControleDeAcessoPI2`). Para o totem receber esse pedido, informe na configuração escondida:
 
-- **URL da API de gestão** – ex.: `http://192.168.0.10:8080/` (ou `http://10.0.2.2:8080/` no emulador);
+- **URL da API de gestão** – já vem com `https://apicontroledeacessopi2.onrender.com/` (`Config.URL_GESTAO_PADRAO`); para a API no PC use `http://IP-do-PC:8080/` (ou `http://10.0.2.2:8080/` no emulador);
 - **ID da catraca deste totem** – o `id` da catraca em `GET /catracas` (ex.: `1`).
 
 O ID da catraca também vai junto de cada foto enviada para a face_api (`catraca_id`), e o painel de logs passa a

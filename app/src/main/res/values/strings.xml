@@ -34,9 +34,9 @@
     <!-- Configuração escondida (toque longo no título) -->
     <string name="config_titulo">Configuração do totem</string>
     <string name="config_url">URL da API</string>
-    <string name="config_url_hint">https://faceapi-pd4q.onrender.com/</string>
+    <string name="config_url_hint">https://face-api-cf20.onrender.com/</string>
     <string name="config_url_gestao">URL da API de gestão (liberação manual)</string>
-    <string name="config_url_gestao_hint">http://192.168.0.10:8080/</string>
+    <string name="config_url_gestao_hint">https://apicontroledeacessopi2.onrender.com/</string>
     <string name="config_catraca_id">ID da catraca deste totem</string>
     <string name="config_catraca_id_hint">Ex.: 1</string>
     <string name="config_liberacao_ajuda">Com os dois campos preenchidos, o totem mostra ACESSO LIBERADO quando o operador liberar esta catraca no painel web. Deixe em branco para desligar.</string>
