@@ -1,6 +1,9 @@
 package br.com.pi2.facetotem.api;
 
+import java.util.List;
+
 import retrofit2.Call;
+import retrofit2.http.GET;
 import retrofit2.http.POST;
 import retrofit2.http.Path;
 
@@ -15,4 +18,8 @@ public interface GestaoApi {
      */
     @POST("catracas/{id}/liberacao/confirmar")
     Call<LiberacaoResponse> confirmarLiberacao(@Path("id") long catracaId);
+
+    /** Estações cadastradas no painel web (rota aberta, sem login): usada na configuração escondida. */
+    @GET("catracas")
+    Call<List<EstacaoResponse>> listarEstacoes();
 }

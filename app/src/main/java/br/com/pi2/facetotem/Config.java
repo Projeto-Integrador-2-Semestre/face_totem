@@ -62,6 +62,11 @@ public final class Config {
 
     /** Salva a URL da API de gestão (vazio desliga). Mesma normalização da URL da face_api. */
     public static void setUrlGestao(Context c, String url) {
+        prefs(c).edit().putString(KEY_URL_GESTAO, normalizarUrlGestao(url)).apply();
+    }
+
+    /** Garante o esquema http(s):// e a barra final que o Retrofit exige; vazio continua vazio. */
+    public static String normalizarUrlGestao(String url) {
         String u = url == null ? "" : url.trim();
         if (!u.isEmpty()) {
             if (!u.startsWith("http://") && !u.startsWith("https://")) {
@@ -71,21 +76,15 @@ public final class Config {
                 u = u + "/";
             }
         }
-        prefs(c).edit().putString(KEY_URL_GESTAO, u).apply();
+        return u;
     }
 
-    /** ID da catraca deste totem (o mesmo do cadastro em /catracas); 0 = não configurado. */
+    /** ID da estação deste totem (escolhida na lista de /catracas); 0 = não configurado. */
     public static long getCatracaId(Context c) {
         return prefs(c).getLong(KEY_CATRACA_ID, 0);
     }
 
-    public static void setCatracaId(Context c, String valor) {
-        long id;
-        try {
-            id = Long.parseLong(valor == null ? "" : valor.trim());
-        } catch (NumberFormatException e) {
-            id = 0;
-        }
+    public static void setCatracaId(Context c, long id) {
         prefs(c).edit().putLong(KEY_CATRACA_ID, Math.max(0, id)).apply();
     }
 
