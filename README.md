@@ -73,18 +73,21 @@ leva perto de 1 min e estoura os timeouts do app (`ApiClient`): espere a API aco
 
 ## Liberação manual pelo painel web
 
-O botão **Liberar Catraca** do painel web (front-end) pede a liberação de uma catraca na API Java de gestão
-(`ApiControleDeAcessoPI2`). Para o totem receber esse pedido, informe na configuração escondida:
+Não há catraca física: cada totem é uma **estação**, cadastrada no painel web (Monitoramento › Nova Estação).
+O botão **Liberar Catraca** do painel pede a liberação de uma estação na API Java de gestão
+(`ApiControleDeAcessoPI2`). Para o totem receber esse pedido, na configuração escondida:
 
 - **URL da API de gestão** – já vem com `https://apicontroledeacessopi2.onrender.com/` (`Config.URL_GESTAO_PADRAO`); para a API no PC use `http://IP-do-PC:8080/` (ou `http://10.0.2.2:8080/` no emulador);
-- **ID da catraca deste totem** – o `id` da catraca em `GET /catracas` (ex.: `1`).
+- **Estação deste totem** – escolha na lista, que o app busca em `GET /catracas` (rota aberta da API de gestão)
+  usando a URL digitada no diálogo (`SeletorEstacao`). **Atualizar lista** busca de novo; "Nenhuma" desliga.
+  Se a estação salva sumir da lista (foi excluída no painel), ela continua aparecendo como "não está na lista".
 
-O ID da catraca também vai junto de cada foto enviada para a face_api (`catraca_id`), e o painel de logs passa a
-mostrar em qual catraca a pessoa passou. Sem ID configurado, os logs aparecem como "Totem de Reconhecimento Facial".
+O ID da estação também vai junto de cada foto enviada para a face_api (`catraca_id`), e o painel de logs passa a
+mostrar em qual estação a pessoa passou. Sem estação escolhida, os logs aparecem como "Totem de Reconhecimento Facial".
 
-Com os dois preenchidos, as telas inicial e de câmera consultam `POST /catracas/{id}/liberacao/confirmar` a
+Com a URL e a estação escolhidas, as telas inicial e de câmera consultam `POST /catracas/{id}/liberacao/confirmar` a
 cada 1,5 s (`LiberacaoRemota`). Quando há uma liberação, abre a tela verde **ACESSO LIBERADO** com o motivo e o
-nome do operador. Deixe os campos em branco para desligar.
+nome do operador.
 
 ## Pessoa bloqueada
 

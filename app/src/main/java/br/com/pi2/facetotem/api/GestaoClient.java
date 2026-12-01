@@ -24,22 +24,31 @@ public class GestaoClient {
             return null;
         }
         if (instancia == null || !url.equals(urlDaInstancia)) {
-            // Sem log de corpo: a consulta roda a cada 1,5 s e encheria o Logcat.
-            OkHttpClient http = new OkHttpClient.Builder()
-                    .connectTimeout(3, TimeUnit.SECONDS)
-                    .readTimeout(5, TimeUnit.SECONDS)
-                    .writeTimeout(5, TimeUnit.SECONDS)
-                    .build();
-
-            Retrofit retrofit = new Retrofit.Builder()
-                    .baseUrl(url)
-                    .client(http)
-                    .addConverterFactory(GsonConverterFactory.create())
-                    .build();
-
-            instancia = retrofit.create(GestaoApi.class);
+            instancia = para(url);
             urlDaInstancia = url;
         }
         return instancia;
+    }
+
+    /**
+     * Cliente para uma URL qualquer (ex.: a digitada na configuração, antes de salvar).
+     * Lança IllegalArgumentException se a URL for inválida.
+     */
+    public static GestaoApi para(String url) {
+        // Sem log de corpo: a consulta roda a cada 1,5 s e encheria o Logcat.
+        // A API no plano Free do Render pode demorar para acordar: a leitura espera um pouco mais.
+        OkHttpClient http = new OkHttpClient.Builder()
+                .connectTimeout(5, TimeUnit.SECONDS)
+                .readTimeout(20, TimeUnit.SECONDS)
+                .writeTimeout(5, TimeUnit.SECONDS)
+                .build();
+
+        Retrofit retrofit = new Retrofit.Builder()
+                .baseUrl(url)
+                .client(http)
+                .addConverterFactory(GsonConverterFactory.create())
+                .build();
+
+        return retrofit.create(GestaoApi.class);
     }
 }

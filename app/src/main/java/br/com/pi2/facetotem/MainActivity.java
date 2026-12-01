@@ -8,6 +8,7 @@ import android.util.Log;
 import android.view.View;
 import android.widget.CheckBox;
 import android.widget.EditText;
+import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -136,13 +137,17 @@ public class MainActivity extends TotemActivity {
         EditText edtUrl = conteudo.findViewById(R.id.edtUrl);
         CheckBox chkLauncher = conteudo.findViewById(R.id.chkLauncher);
         EditText edtUrlGestao = conteudo.findViewById(R.id.edtUrlGestao);
-        EditText edtCatracaId = conteudo.findViewById(R.id.edtCatracaId);
 
         edtUrl.setText(Config.getBaseUrl(this));
         edtUrlGestao.setText(Config.getUrlGestao(this));
-        long catracaId = Config.getCatracaId(this);
-        edtCatracaId.setText(catracaId > 0 ? String.valueOf(catracaId) : "");
         chkLauncher.setChecked(Config.isLauncherAtivo(this));
+
+        // Estação: lista vinda da API de gestão (a URL digitada no próprio diálogo)
+        SeletorEstacao estacao = new SeletorEstacao(this, conteudo.findViewById(R.id.spnEstacao),
+                conteudo.findViewById(R.id.txtEstacaoStatus), Config.getCatracaId(this));
+        conteudo.findViewById(R.id.btnAtualizarEstacoes)
+                .setOnClickListener(v -> estacao.carregar(edtUrlGestao.getText().toString()));
+        estacao.carregar(edtUrlGestao.getText().toString());
 
         new AlertDialog.Builder(this)
                 .setTitle(R.string.config_titulo)
@@ -152,11 +157,12 @@ public class MainActivity extends TotemActivity {
                     Config.setBaseUrl(this, edtUrl.getText().toString());
                     Config.setLauncherAtivo(this, chkLauncher.isChecked());
                     Config.setUrlGestao(this, edtUrlGestao.getText().toString());
-                    Config.setCatracaId(this, edtCatracaId.getText().toString());
+                    Config.setCatracaId(this, estacao.idSelecionado());
                     reiniciarLiberacaoManual();
                     Toast.makeText(this, R.string.config_salva, Toast.LENGTH_SHORT).show();
                     verificarApi();
                 })
+                .setOnDismissListener(d -> estacao.cancelar())
                 .show();
     }
 }
