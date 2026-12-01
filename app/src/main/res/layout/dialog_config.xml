@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+<LinearLayout
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
@@ -40,14 +44,34 @@
         android:layout_marginTop="16dp"
         android:text="@string/config_catraca_id" />
 
-    <EditText
-        android:id="@+id/edtCatracaId"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="@string/config_catraca_id_hint"
-        android:importantForAutofill="no"
-        android:inputType="number"
-        android:singleLine="true" />
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <Spinner
+            android:id="@+id/spnEstacao"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:minHeight="48dp" />
+
+        <Button
+            android:id="@+id/btnAtualizarEstacoes"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/config_estacao_atualizar" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/txtEstacaoStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="4dp"
+        android:textSize="12sp"
+        android:textStyle="italic" />
 
     <TextView
         android:layout_width="wrap_content"
@@ -69,3 +93,5 @@
         android:textSize="12sp" />
 
 </LinearLayout>
+
+</ScrollView>

@@ -37,9 +37,19 @@
     <string name="config_url_hint">https://face-api-cf20.onrender.com/</string>
     <string name="config_url_gestao">URL da API de gestão (liberação manual)</string>
     <string name="config_url_gestao_hint">https://apicontroledeacessopi2.onrender.com/</string>
-    <string name="config_catraca_id">ID da catraca deste totem</string>
-    <string name="config_catraca_id_hint">Ex.: 1</string>
-    <string name="config_liberacao_ajuda">Com os dois campos preenchidos, o totem mostra ACESSO LIBERADO quando o operador liberar esta catraca no painel web. Deixe em branco para desligar.</string>
+    <string name="config_catraca_id">Estação deste totem</string>
+    <string name="config_estacao_atualizar">Atualizar lista</string>
+    <string name="config_estacao_nenhuma">Nenhuma (liberação manual desligada)</string>
+    <string name="config_estacao_fora_da_lista">ID %1$d (não está na lista)</string>
+    <string name="config_estacao_carregando">Carregando estações… (a API pode levar até 1 min para acordar)</string>
+    <string name="config_estacao_vazia">Nenhuma estação cadastrada. Cadastre no painel web, em Monitoramento › Nova Estação.</string>
+    <string name="config_estacao_erro">Não foi possível carregar as estações (%1$s). Confira a URL da API de gestão e toque em Atualizar lista.</string>
+    <string name="config_estacao_sem_url">Informe a URL da API de gestão para carregar as estações.</string>
+    <plurals name="config_estacao_qtd">
+        <item quantity="one">%1$d estação cadastrada no painel.</item>
+        <item quantity="other">%1$d estações cadastradas no painel.</item>
+    </plurals>
+    <string name="config_liberacao_ajuda">Escolha a estação cadastrada no painel web para este totem. Com ela, o totem mostra ACESSO LIBERADO quando o operador liberar esta estação e as passagens ficam registradas nela.</string>
     <string name="config_launcher">Iniciar junto com o aparelho (modo launcher)</string>
     <string name="config_launcher_ajuda">Ao marcar, aperte Home e escolha FaceTotem como launcher padrão. Para reverter, desmarque aqui.</string>
     <string name="salvar">Salvar</string>
